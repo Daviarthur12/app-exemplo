@@ -6,14 +6,14 @@ import androidx.activity.compose.setContent
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.lightColorScheme
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.colorResource
 import com.exemplo.tarefas.ui.TarefasScreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            MaterialTheme(colorScheme = lightColorScheme(primary = Color(0xFF00796B))) {
+            MaterialTheme(colorScheme = lightColorScheme(primary = colorResource(R.color.cor_principal))) {
                 Surface { TarefasScreen() }
             }
         }
