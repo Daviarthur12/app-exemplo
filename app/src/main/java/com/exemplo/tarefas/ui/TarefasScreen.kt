@@ -18,6 +18,8 @@ import com.exemplo.tarefas.R
 fun TarefasScreen(vm: TarefaViewModel = viewModel()) {
     val estado by vm.estado.collectAsStateWithLifecycle()
 
+    // safeDrawingPadding: nao deixa o conteudo ficar atras da barra de status e de gestos.
+    Box(Modifier.fillMaxSize().safeDrawingPadding()) {
     // Sem else: se alguem criar um estado novo, o codigo nao compila ate tratar ele.
     when (val e = estado) {
         is UiState.Carregando -> Centro {
@@ -45,6 +47,7 @@ fun TarefasScreen(vm: TarefaViewModel = viewModel()) {
                 )
             }
         }
+    }
     }
 }
 
