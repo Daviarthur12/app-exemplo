@@ -30,4 +30,15 @@ class TarefaViewModel(app: Application) : AndroidViewModel(app) {
             }
         }
     }
+
+    // Toca na tarefa: inverte o marcado e salva no banco.
+    fun alternar(id: Int, concluida: Boolean) {
+        viewModelScope.launch {
+            try {
+                _estado.value = UiState.Sucesso(repo.marcar(id, !concluida))
+            } catch (e: Exception) {
+                _estado.value = UiState.Erro(e.message ?: "erro desconhecido")
+            }
+        }
+    }
 }

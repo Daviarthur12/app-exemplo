@@ -12,4 +12,7 @@ interface TarefaDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun salvar(tarefas: List<TarefaEntity>)
+
+    @Query("UPDATE tarefas SET concluida = :concluida WHERE id = :id")
+    suspend fun marcar(id: Int, concluida: Boolean)
 }

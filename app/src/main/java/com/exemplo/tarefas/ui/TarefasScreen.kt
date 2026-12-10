@@ -1,5 +1,6 @@
 package com.exemplo.tarefas.ui
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -43,7 +44,10 @@ fun TarefasScreen(vm: TarefaViewModel = viewModel()) {
             items(e.tarefas, key = { it.id }) { t ->
                 Text(
                     text = (if (t.concluida) "✔ " else "○ ") + t.titulo,
-                    modifier = Modifier.padding(vertical = 8.dp)
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { vm.alternar(t.id, t.concluida) }
+                        .padding(vertical = 8.dp)
                 )
             }
         }

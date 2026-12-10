@@ -12,4 +12,10 @@ class TarefaRepository(private val api: TarefaApi, private val dao: TarefaDao) {
         dao.salvar(remotas)
         return dao.listar()
     }
+
+    // Marca ou desmarca a tarefa no banco local.
+    suspend fun marcar(id: Int, concluida: Boolean): List<TarefaEntity> {
+        dao.marcar(id, concluida)
+        return dao.listar()
+    }
 }
