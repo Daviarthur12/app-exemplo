@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Tarefas</string>
+    <string name="carregando">Carregando suas tarefas…</string>
+    <string name="vazio">Nenhuma tarefa por aqui ainda.</string>
+    <string name="atualizar">Atualizar</string>
+    <string name="erro_titulo">Não deu para carregar</string>
+    <string name="erro_detalhe">Confira sua internet e tente de novo.</string>
+    <string name="tentar_novamente">Tentar novamente</string>
+</resources>
